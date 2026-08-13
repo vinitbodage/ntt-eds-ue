@@ -15,6 +15,7 @@ export const WH_BLOCK_PATHS = {
   'wh-booking-bar': 'whydhams/booking-bar/booking-bar',
   'wh-rate-notice': 'whydhams/rate-notice/rate-notice',
   'wh-room-list': 'whydhams/room-list/room-list',
+  'wh-book-or-redeem': 'whydhams/book-or-redeem/book-or-redeem',
 };
 
 export function isWhBlockName(name) {

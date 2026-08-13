@@ -1,0 +1,59 @@
+{
+  "definitions": [
+    {
+      "title": "WH Book or Redeem",
+      "id": "wh-book-or-redeem",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "WH Book or Redeem",
+              "model": "wh-book-or-redeem",
+              "key-value": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "wh-book-or-redeem",
+      "fields": [
+        { "component": "tab", "name": "generalTab", "label": "General" },
+        { "component": "text", "name": "heading", "label": "Heading", "valueType": "string", "value": "Book or Redeem" },
+        { "component": "richtext", "name": "sidebarLinks", "label": "Sidebar Links", "valueType": "string", "description": "Bullet list of quick links for the left sidebar, e.g. Find My Reservation, Our Locations, All Offers, New Hotels." },
+        { "component": "text", "name": "destinationDefault", "label": "Destination Default Value", "valueType": "string", "description": "Prefilled value shown in the destination field." },
+        { "component": "text", "name": "checkInLabel", "label": "Check In Label", "valueType": "string", "value": "Check In" },
+        { "component": "text", "name": "checkOutLabel", "label": "Checkout Label", "valueType": "string", "value": "Checkout" },
+        { "component": "text", "name": "rewardsLabel", "label": "Rewards Checkbox Label", "valueType": "string", "value": "Use Wyndham Rewards Points" },
+        { "component": "text", "name": "searchLabel", "label": "Search Button Label", "valueType": "string", "value": "Search" },
+        { "component": "text", "name": "searchUrl", "label": "Search Submit URL", "valueType": "string", "description": "Full external URL the search submits to. Its query parameters are kept; the form appends/overrides destination, dates, rooms, guests, rate code and points." },
+
+        { "component": "tab", "name": "specialRatesTab", "label": "Special Rates" },
+        { "component": "text", "name": "specialRatesLabel", "label": "Trigger Default Label", "valueType": "string", "value": "Special Rates" },
+        {
+          "component": "container",
+          "name": "specialRatesOptions",
+          "label": "Rate Options",
+          "collapsible": false,
+          "multi": true,
+          "fields": [
+            { "component": "text", "name": "rateLabel", "label": "Display Label", "valueType": "string" },
+            { "component": "text", "name": "rateCode", "label": "Rate Code", "valueType": "string" }
+          ]
+        },
+
+        { "component": "tab", "name": "roomGuestTab", "label": "Room & Guest" },
+        { "component": "text", "name": "roomGuestLabel", "label": "Trigger Default Label", "valueType": "string", "value": "1 Room, 1 Guest" },
+        { "component": "text", "name": "roomsLabel", "label": "Rooms Stepper Label", "valueType": "string", "value": "Rooms" },
+        { "component": "text", "name": "adultsLabel", "label": "Adults per Room Stepper Label", "valueType": "string", "value": "Adults per Room" },
+        { "component": "text", "name": "childrenLabel", "label": "Children per Room Stepper Label", "valueType": "string", "value": "Children per Room" },
+        { "component": "text", "name": "moreRoomsLinkText", "label": "Need More Rooms Link Text", "valueType": "string", "value": "Need more than 9 rooms?" },
+        { "component": "aem-content", "name": "moreRoomsLinkUrl", "label": "Need More Rooms Link URL", "valueType": "string" }
+      ]
+    }
+  ],
+  "filters": []
+}
