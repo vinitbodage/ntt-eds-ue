@@ -32,6 +32,10 @@ The repository provides the basic structure, blocks, and configuration needed to
         ├── {blockname}.js          # Block's JavaScript
         └── {blockname}.css         # Block's styles
         └── _{blockname}.json       # Block's component definitions, models and filters for Universal Editor
+├── templates/                  # Page templates, chosen per page with the `template` metadata
+    └── {templatename}/           - Individual template directory
+        ├── {templatename}.js       # Structure the template adds to main, default export, synchronous
+        └── {templatename}.css      # Template's styles, scoped to `body.{templatename}`
 ├── styles/                     # Global styles and CSS
     ├── styles.css                  # Minimal global styling and layout for your website required for LCP
     ├── lazy-styles.css             # Additional global styling and layout for below the fold/post LCP content
@@ -122,6 +126,17 @@ export default async function decorate(block) {
 Use `curl` and `console.log` to inspect the HTML delivered by the backend and the DOM nodes to be decorated before making assumptions. Remember that authors may omit or add fields to a block, so your code must handle this gracefully.
 
 Each block should be self-contained and re-useable, with CSS and JS files following the naming convention: `blockname.css`, `blockname.js`. Blocks should be responsive and accessible by default.
+
+### Templates
+
+Templates give pages of the same type a shared structure, the Edge Delivery equivalent of the initial content and structure of an AEM editable template. Authors select one with the `template` page metadata, which `decorateTemplateAndTheme()` turns into a class on `body`.
+
+`scripts/template.js` holds the list of implemented templates. It loads `templates/{name}/{name}.css` and `templates/{name}/{name}.js` before the page is decorated, then `decorateMain()` calls the template's default export with the `main` element, before sections and blocks are decorated.
+
+- Template decoration is synchronous. Anything that needs to fetch belongs in a block.
+- Templates arrange content and add blocks with `buildBlock()`. A classed `div` placed directly in a section is decorated as a block, so use semantic elements for structure the template adds itself.
+- Blocks the author placed take precedence, so check for an existing block before adding one.
+- Fragments, headers and footers are decorated with a detached `main`, which the loader uses to keep the template out of them.
 
 ### Three-Phase Page Loading
 

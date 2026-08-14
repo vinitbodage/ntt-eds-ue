@@ -1,0 +1,91 @@
+body.article {
+  --article-measure: 720px;
+}
+
+body.article main > .section > div {
+  max-width: var(--article-measure);
+}
+
+body.article main .article-header {
+  margin-bottom: 32px;
+}
+
+body.article main .article-header h1 {
+  margin-top: 0;
+  font-size: var(--heading-font-size-xl);
+}
+
+body.article main .article-kicker {
+  margin: 0;
+  color: var(--ntt-accent);
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.article main .article-standfirst {
+  margin: 16px 0 0;
+  color: var(--text-muted-color);
+  font-size: var(--body-font-size-m);
+  line-height: 1.5;
+}
+
+body.article main .article-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--ntt-border);
+  color: var(--text-muted-color);
+  font-size: var(--body-font-size-xs);
+}
+
+body.article main .article-byline-author {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+body.article main .article-lead-image {
+  margin: 32px 0 0;
+}
+
+body.article main .article-lead-image img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+body.article main .article-lead-image p {
+  margin: 0;
+}
+
+body.article main > .section h2 {
+  font-size: var(--heading-font-size-l);
+}
+
+body.article main > .section h3 {
+  font-size: var(--heading-font-size-m);
+}
+
+body.article main > .section p,
+body.article main > .section li {
+  font-size: var(--body-font-size-s);
+  line-height: 1.7;
+}
+
+body.article main > .section blockquote {
+  margin: 32px 0;
+  border-left: 4px solid var(--ntt-accent);
+  padding: 8px 0 8px 24px;
+  color: var(--text-muted-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xs);
+}
+
+@media (width >= 900px) {
+  body.article main .article-header h1 {
+    font-size: var(--heading-font-size-xxl);
+  }
+}

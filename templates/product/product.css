@@ -1,0 +1,15 @@
+body.product main > .section:first-of-type {
+  margin-top: 24px;
+}
+
+body.product main .product-details {
+  margin: 0;
+}
+
+body.product main > .section > div {
+  max-width: 1200px;
+}
+
+body.product main > .section:not(:first-of-type) h2 {
+  font-size: var(--heading-font-size-l);
+}

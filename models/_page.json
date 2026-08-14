@@ -23,6 +23,49 @@
           "label": "Keywords"
         },
         {
+          "component": "select",
+          "valueType": "string",
+          "name": "template",
+          "label": "Template",
+          "value": "",
+          "description": "Page structure and styling applied by the template code in /templates.",
+          "options": [
+            { "name": "None", "value": "" },
+            { "name": "Landing page", "value": "landing" },
+            { "name": "Article", "value": "article" },
+            { "name": "Product detail", "value": "product" },
+            { "name": "Search results", "value": "search" }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "author",
+          "label": "Author",
+          "description": "Shown in the byline of article pages."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "publication-date",
+          "label": "Publication Date",
+          "description": "Shown in the byline of article pages. Use YYYY-MM-DD."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "read-time",
+          "label": "Read Time",
+          "description": "Shown in the byline of article pages, for example 5 min read."
+        },
+        {
+          "component": "aem-content",
+          "name": "cta-fragment",
+          "label": "Call To Action Fragment",
+          "valueType": "string",
+          "description": "Page appended as the closing call to action on landing pages."
+        },
+        {
           "component": "aem-content",
           "name": "nav",
           "label": "Navigation",

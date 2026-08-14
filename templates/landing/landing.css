@@ -1,0 +1,41 @@
+body.landing main > .section {
+  margin: 64px 0;
+}
+
+body.landing main > .section:first-of-type {
+  margin-top: 0;
+}
+
+body.landing main > .section.landing-hero,
+body.landing main > .section.landing-cta {
+  margin: 0;
+}
+
+body.landing main > .section.landing-hero > div,
+body.landing main > .section.landing-cta > div {
+  max-width: none;
+  padding: 0;
+}
+
+/* the call to action fragment brings its own sections, which are no longer children of main */
+body.landing main > .section.landing-cta .section > div {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+@media (width >= 900px) {
+  body.landing main > .section.landing-cta .section > div {
+    padding: 0 32px;
+  }
+}
+
+body.landing main > .section > .default-content-wrapper > h2:first-child {
+  margin-top: 0;
+}
+
+@media (width >= 900px) {
+  body.landing main > .section {
+    margin: 88px 0;
+  }
+}

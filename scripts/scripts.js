@@ -13,6 +13,7 @@ import {
 import decorateTitlesWithMargin from './title-with-margin.js';
 import decorateContentStackSections, { initContentStackSectionAuthoring } from './content-stack-section.js';
 import { decorateWhBlocks, loadWhBlocks } from './whydham/wh-block-loader.js';
+import { decorateTemplate, loadTemplate } from './template.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -120,6 +121,7 @@ export function decorateButtons(main) {
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
+  decorateTemplate(main);
   decorateSections(main);
   decorateContentStackSections(main);
   initContentStackSectionAuthoring(main);
@@ -136,6 +138,7 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  await loadTemplate();
   const main = doc.querySelector('main');
   const header = doc.querySelector('header');
   if (header) decorateWhBlocks(header);
